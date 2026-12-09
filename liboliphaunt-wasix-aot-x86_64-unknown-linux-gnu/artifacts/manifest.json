@@ -1,0 +1,48 @@
+{
+  "format-version": 1,
+  "source-lane": "stable",
+  "source-fingerprint": "18.4:81a81ec695fb0c7901407defaa1d2f7973617154cf27ba74e3a7ab8e64436094:471b2c2ed567f0e56a98adf8886df7c9fa81da8051978f4530d5283cae8523d9",
+  "postgres-version": "18.4",
+  "target-triple": "x86_64-unknown-linux-gnu",
+  "engine": "llvm-opta",
+  "wasmer-version": "7.2.1",
+  "wasmer-wasix-version": "0.702.1",
+  "artifacts": [
+    {
+      "name": "runtime:oliphaunt",
+      "path": "oliphaunt-llvm-opta.bin.zst",
+      "sha256": "575f62c3dc1517f44cc309319ad68a593b79633b5808de340b06ae210dc68126",
+      "raw-sha256": "f573ff65bba01282e10d23f0b43141ceab150a2140e5fb2dc977e52c09d77395",
+      "raw-size": 26304552,
+      "module-sha256": "a0fe9c123989b50012224bdf517b4f36a124836178dba6c93dd4b90bba0a84d8",
+      "compressed": true
+    },
+    {
+      "name": "runtime-support:plpgsql",
+      "path": "plpgsql-llvm-opta.bin.zst",
+      "sha256": "0cf2489cf1b81168ca6f09e39ef31ee97cb51cdf29f633166306d653044fa806",
+      "raw-sha256": "229eb98bf1d5de476800ef7614419b6ddc8fe7d4a409418c518e2463f5c59087",
+      "raw-size": 588696,
+      "module-sha256": "d706efbb4636aca9caf70751f52cda582b4e157f27657f052606e37cd122a22d",
+      "compressed": true
+    },
+    {
+      "name": "runtime-support:dict_snowball",
+      "path": "dict_snowball-llvm-opta.bin.zst",
+      "sha256": "290cf04fd689ab715fd67fab1a7fc152f353c7c0775d36fe7aaefdda6d0ad0ed",
+      "raw-sha256": "84a93772d0375b63dbed786063e74f95c5617778e3b7bf112474ad2489c8135f",
+      "raw-size": 920400,
+      "module-sha256": "e20f0ca7d031a4071bd0cc21306f426e0dbb825b162c3be61abab538f61b305d",
+      "compressed": true
+    },
+    {
+      "name": "tool:initdb",
+      "path": "initdb-llvm-opta.bin.zst",
+      "sha256": "94b3ea92fc0b7d67df20c7ba13fcada1091f9ca1ded748eea530ed7b835a2299",
+      "raw-sha256": "b50430463866ba7821a24c0ea15a5eafaf93ad64dfa04f4cf2c394bfe3e3f16d",
+      "raw-size": 5237328,
+      "module-sha256": "4d7f8bc25b329d4ce2a696711adb4b43f25c1d626d5f091fa0733898dbb1ebdf",
+      "compressed": true
+    }
+  ]
+}

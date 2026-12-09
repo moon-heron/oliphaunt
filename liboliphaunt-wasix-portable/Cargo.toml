@@ -1,0 +1,92 @@
+[package]
+name = "liboliphaunt-wasix-portable"
+version = "0.3.2"
+edition = "2024"
+rust-version = "1.93"
+description = "Portable WASIX runtime assets for oliphaunt-wasix"
+repository = "https://github.com/f0rr0/oliphaunt"
+homepage = "https://oliphaunt.dev"
+documentation = "https://docs.rs/liboliphaunt-wasix-portable"
+license = "MIT AND PostgreSQL AND Unicode-3.0"
+links = "oliphaunt_artifact_liboliphaunt_wasix_runtime"
+include = [
+  "Cargo.toml",
+  "build.rs",
+  "build-support.rs",
+  "README.md",
+  "src/**",
+  "payload/**",
+  "LICENSE",
+  "THIRD_PARTY_NOTICES.md",
+  "THIRD_PARTY_NOTICES.oliphaunt-wasix.md",
+  "THIRD_PARTY_LICENSES/PostgreSQL-COPYRIGHT",
+  "THIRD_PARTY_LICENSES/ICU-LICENSE",
+]
+
+[features]
+extension-amcheck = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-auto-explain = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-bloom = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-btree-gin = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-btree-gist = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-citext = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-cube = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-dict-int = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-dict-xsyn = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-earthdistance = ["extension-cube", "dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-file-fdw = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-fuzzystrmatch = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-hstore = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-intarray = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-isn = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-lo = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-ltree = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-pageinspect = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-pg-buffercache = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-pg-freespacemap = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-pg-hashids = []
+extension-pg-ivm = []
+extension-pg-surgery = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-pg-textsearch = []
+extension-pg-trgm = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-pg-uuidv7 = []
+extension-pg-visibility = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-pg-walinspect = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-pgcrypto = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-pgtap = []
+extension-postgis = []
+extension-seg = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-tablefunc = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-tcn = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-tsm-system-rows = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-tsm-system-time = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-unaccent = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-uuid-ossp = ["dep:oliphaunt-extension-contrib-pg18-wasix", "dep:oliphaunt-extension-contrib-pg18-aot-linux-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-linux-x64", "dep:oliphaunt-extension-contrib-pg18-aot-macos-arm64", "dep:oliphaunt-extension-contrib-pg18-aot-windows-x64"]
+extension-vector = []
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+oliphaunt-extension-contrib-pg18-wasix = { version = "=0.3.2", optional = true }
+
+[target.'cfg(all(target_os = "linux", target_arch = "aarch64", target_env = "gnu"))'.dependencies]
+oliphaunt-extension-contrib-pg18-aot-linux-arm64 = { version = "=0.3.2", optional = true }
+
+[target.'cfg(all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"))'.dependencies]
+oliphaunt-extension-contrib-pg18-aot-linux-x64 = { version = "=0.3.2", optional = true }
+
+[target.'cfg(all(target_os = "macos", target_arch = "aarch64"))'.dependencies]
+oliphaunt-extension-contrib-pg18-aot-macos-arm64 = { version = "=0.3.2", optional = true }
+
+[target.'cfg(all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"))'.dependencies]
+oliphaunt-extension-contrib-pg18-aot-windows-x64 = { version = "=0.3.2", optional = true }
+
+[build-dependencies]
+serde_json = "1"
+sha2 = "0.10"
+
+[workspace]
