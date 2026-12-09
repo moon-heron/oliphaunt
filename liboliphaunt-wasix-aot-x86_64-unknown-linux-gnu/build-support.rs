@@ -158,14 +158,13 @@ fn write_generated_aot(out: &Path, target: &str, artifact_dir: &Path) {
         "pub const TARGET_TRIPLE: &str = {:?};\n\
          pub const ENGINE: &str = \"llvm-opta\";\n\
          pub const HAS_EMBEDDED_AOT: bool = true;\n\
-         pub const MANIFEST_JSON: &str = include_str!({});\n\
+         pub const MANIFEST_JSON: &str = include_str!(concat!(env!(\"OUT_DIR\"), \"/manifest.json\"));\n\
          #[rustfmt::skip]\n\
          pub fn artifact_bytes(name: &str) -> Option<&'static [u8]> {{\n\
              match name {{\n\
          {cases}    }}\n\
          }}\n",
         target,
-        rust_string_literal(&generated_manifest)
     );
     fs::write(out, text).expect("write generated AOT include module");
     let mut manifest_files = vec![generated_manifest];
@@ -273,7 +272,7 @@ fn emit_artifact_manifest(out_dir: &Path, target: &str, artifact_dir: &Path, fil
         let sha256 = sha256_file(file).expect("hash WASIX AOT artifact file");
         text.push_str(&format!(
             "\n[[files]]\nsource = {:?}\nrelative = {:?}\nsha256 = {:?}\nexecutable = false\n",
-            file.display().to_string(),
+            file.strip_prefix(out_dir).map(|p| p.display().to_string()).unwrap_or_else(|_| file.display().to_string()),
             relative,
             sha256,
         ));

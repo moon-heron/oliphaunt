@@ -507,7 +507,7 @@ fn write_generated_assets(out: &Path, asset_dir: &Path, selected_extensions: &[S
         "pub const HAS_EMBEDDED_ASSETS: bool = true;\n\
          pub const SELECTED_EXTENSION_SQL_NAMES: &[&str] = {extension_sql_names};\n\
          pub const SELECTED_EXTENSION_AOT_SQL_NAMES: &[&str] = {extension_aot_sql_names};\n\
-         pub const MANIFEST_JSON: &str = include_str!({manifest});\n\
+         pub const MANIFEST_JSON: &str = include_str!(concat!(env!(\"OUT_DIR\"), \"/manifest.json\"));\n\
          pub fn runtime_archive() -> Option<&'static [u8]> {{ Some(include_bytes!({runtime})) }}\n\
          pub fn initdb_wasm() -> Option<&'static [u8]> {{ Some(include_bytes!({initdb})) }}\n\
          pub fn extension_archive(name: &str) -> Option<&'static [u8]> {{\n{extension_archive_body}         }}\n\
@@ -515,7 +515,6 @@ fn write_generated_assets(out: &Path, asset_dir: &Path, selected_extensions: &[S
          #[allow(clippy::match_single_binding)] // Target cfgs can remove every generated match arm.\n\
          pub fn extension_aot_manifest_json(target: &str, sql_name: &str) -> Option<&'static str> {{\n{extension_aot_manifest_body}         }}\n\
          pub fn extension_aot_artifact_bytes(target: &str, name: &str) -> Option<&'static [u8]> {{\n{extension_aot_bytes_body}         }}\n",
-        manifest = rust_string_literal(&generated_manifest),
         runtime = rust_string_literal(&runtime),
         initdb = rust_string_literal(&initdb),
         extension_sql_names = extension_sql_names,
@@ -1166,7 +1165,7 @@ fn emit_artifact_manifest(out_dir: &Path, asset_dir: &Path, files: &[&Path]) {
         let sha256 = sha256_file(file).expect("hash WASIX runtime artifact file");
         text.push_str(&format!(
             "\n[[files]]\nsource = {:?}\nrelative = {:?}\nsha256 = {:?}\nexecutable = false\n",
-            file.display().to_string(),
+            file.strip_prefix(out_dir).map(|p| p.display().to_string()).unwrap_or_else(|_| file.display().to_string()),
             relative,
             sha256,
         ));
